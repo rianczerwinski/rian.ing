@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rian.ing / settings</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        background: #111;
+        color: #ccc;
+        font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+        font-size: 13px;
+        padding: 16px;
+        max-width: 480px;
+      }
+
+      h1 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #333;
+      }
+
+      .status {
+        font-size: 11px;
+        color: #555;
+        margin-bottom: 16px;
+      }
+      .status.connected { color: #4a7; }
+
+      section {
+        margin-bottom: 20px;
+      }
+
+      section h2 {
+        font-size: 11px;
+        font-weight: 600;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+      }
+
+      .control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+        min-height: 24px;
+      }
+
+      .control label {
+        flex: 0 0 160px;
+        color: #999;
+        font-size: 12px;
+      }
+
+      .control input[type="range"] {
+        flex: 1;
+        accent-color: #5af;
+        height: 4px;
+      }
+
+      .control .value {
+        flex: 0 0 52px;
+        text-align: right;
+        color: #5af;
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .control input[type="checkbox"] {
+        accent-color: #5af;
+        width: 14px;
+        height: 14px;
+      }
+
+      .control select {
+        background: #222;
+        color: #ccc;
+        border: 1px solid #444;
+        padding: 2px 6px;
+        font-family: inherit;
+        font-size: 12px;
+        border-radius: 3px;
+      }
+
+      button {
+        background: #222;
+        color: #ccc;
+        border: 1px solid #444;
+        padding: 6px 16px;
+        font-family: inherit;
+        font-size: 12px;
+        border-radius: 3px;
+        cursor: pointer;
+        margin-right: 8px;
+        margin-bottom: 8px;
+      }
+      button:hover { background: #333; border-color: #5af; color: #fff; }
+      button:active { background: #5af; color: #111; }
+    </style>
+  </head>
+  <body>
+    <h1>fluid settings</h1>
+    <div class="status" id="status">waiting for connection...</div>
+
+    <section>
+      <button id="btn-splat">random splats</button>
+      <button id="btn-reset">reset to defaults</button>
+    </section>
+
+    <section>
+      <h2>simulation</h2>
+      <div class="control">
+        <label>sim resolution</label>
+        <select data-key="SIM_RESOLUTION">
+          <option value="32">32</option>
+          <option value="64">64</option>
+          <option value="128" selected>128</option>
+          <option value="256">256</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>dye resolution</label>
+        <select data-key="DYE_RESOLUTION">
+          <option value="128">128</option>
+          <option value="256">256</option>
+          <option value="512">512</option>
+          <option value="1024" selected>1024</option>
+        </select>
+      </div>
+      <div class="control" data-range="DENSITY_DISSIPATION" data-min="0" data-max="4" data-step="0.01" data-default="0.3">
+        <label>density dissipation</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="VELOCITY_DISSIPATION" data-min="0" data-max="4" data-step="0.01" data-default="0.1">
+        <label>velocity dissipation</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="PRESSURE" data-min="0" data-max="1" data-step="0.01" data-default="0.8">
+        <label>pressure</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="CURL" data-min="0" data-max="50" data-step="1" data-default="8">
+        <label>vorticity (curl)</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="PRESSURE_ITERATIONS" data-min="1" data-max="60" data-step="1" data-default="20">
+        <label>pressure iterations</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>splat</h2>
+      <div class="control" data-range="SPLAT_RADIUS" data-min="0.01" data-max="1" data-step="0.01" data-default="0.5">
+        <label>radius</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="SPLAT_FORCE" data-min="100" data-max="20000" data-step="100" data-default="3000">
+        <label>force</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>auto splat</h2>
+      <div class="control" data-range="AUTO_SPLAT_INTERVAL" data-min="500" data-max="15000" data-step="100" data-default="4000">
+        <label>interval (ms)</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="AUTO_SPLAT_MIN" data-min="0" data-max="10" data-step="1" data-default="1">
+        <label>min count</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="AUTO_SPLAT_MAX" data-min="0" data-max="20" data-step="1" data-default="3">
+        <label>max count</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>rendering</h2>
+      <div class="control">
+        <label>shading</label>
+        <input type="checkbox" data-bool="SHADING" checked />
+      </div>
+      <div class="control">
+        <label>colorful</label>
+        <input type="checkbox" data-bool="COLORFUL" checked />
+      </div>
+      <div class="control" data-range="COLOR_UPDATE_SPEED" data-min="0" data-max="30" data-step="0.5" data-default="3">
+        <label>color update speed</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control">
+        <label>paused</label>
+        <input type="checkbox" data-bool="PAUSED" />
+      </div>
+    </section>
+
+    <section>
+      <h2>bloom</h2>
+      <div class="control">
+        <label>enabled</label>
+        <input type="checkbox" data-bool="BLOOM" checked />
+      </div>
+      <div class="control" data-range="BLOOM_INTENSITY" data-min="0.1" data-max="2" data-step="0.01" data-default="1.2">
+        <label>intensity</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="BLOOM_THRESHOLD" data-min="0" data-max="1" data-step="0.01" data-default="0.3">
+        <label>threshold</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+      <div class="control" data-range="BLOOM_SOFT_KNEE" data-min="0" data-max="1" data-step="0.01" data-default="0.7">
+        <label>soft knee</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>sunrays</h2>
+      <div class="control">
+        <label>enabled</label>
+        <input type="checkbox" data-bool="SUNRAYS" checked />
+      </div>
+      <div class="control" data-range="SUNRAYS_WEIGHT" data-min="0.3" data-max="1" data-step="0.01" data-default="1.0">
+        <label>weight</label>
+        <input type="range" />
+        <span class="value"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>background</h2>
+      <div class="control">
+        <label>color (R)</label>
+        <input type="range" min="0" max="255" step="1" value="0" id="bg-r" />
+        <span class="value" id="bg-r-val">0</span>
+      </div>
+      <div class="control">
+        <label>color (G)</label>
+        <input type="range" min="0" max="255" step="1" value="0" id="bg-g" />
+        <span class="value" id="bg-g-val">0</span>
+      </div>
+      <div class="control">
+        <label>color (B)</label>
+        <input type="range" min="0" max="255" step="1" value="0" id="bg-b" />
+        <span class="value" id="bg-b-val">0</span>
+      </div>
+    </section>
+
+    <script>
+      const channel = new BroadcastChannel('fluid-config');
+      const statusEl = document.getElementById('status');
+
+      // Default config for reset
+      const DEFAULTS = {
+        SIM_RESOLUTION: 128,
+        DYE_RESOLUTION: 1024,
+        DENSITY_DISSIPATION: 0.3,
+        VELOCITY_DISSIPATION: 0.1,
+        PRESSURE: 0.8,
+        PRESSURE_ITERATIONS: 20,
+        CURL: 8,
+        SPLAT_RADIUS: 0.5,
+        SPLAT_FORCE: 3000,
+        SHADING: true,
+        COLORFUL: true,
+        COLOR_UPDATE_SPEED: 3,
+        PAUSED: false,
+        BACK_COLOR: { r: 0, g: 0, b: 0 },
+        TRANSPARENT: false,
+        BLOOM: true,
+        BLOOM_ITERATIONS: 8,
+        BLOOM_RESOLUTION: 256,
+        BLOOM_INTENSITY: 1.2,
+        BLOOM_THRESHOLD: 0.3,
+        BLOOM_SOFT_KNEE: 0.7,
+        SUNRAYS: true,
+        SUNRAYS_RESOLUTION: 196,
+        SUNRAYS_WEIGHT: 1.0,
+        AUTO_SPLAT_INTERVAL: 4000,
+        AUTO_SPLAT_MIN: 1,
+        AUTO_SPLAT_MAX: 3,
+      };
+
+      // --- Initialize range sliders from data attributes ---
+      document.querySelectorAll('[data-range]').forEach(div => {
+        const key = div.dataset.range;
+        const input = div.querySelector('input[type="range"]');
+        const display = div.querySelector('.value');
+        input.min = div.dataset.min;
+        input.max = div.dataset.max;
+        input.step = div.dataset.step;
+        input.value = div.dataset.default;
+        display.textContent = parseFloat(div.dataset.default).toFixed(
+          div.dataset.step.includes('.') ? div.dataset.step.split('.')[1].length : 0
+        );
+
+        input.addEventListener('input', () => {
+          const val = parseFloat(input.value);
+          display.textContent = val.toFixed(
+            div.dataset.step.includes('.') ? div.dataset.step.split('.')[1].length : 0
+          );
+          send(key, val);
+        });
+      });
+
+      // --- Checkboxes ---
+      document.querySelectorAll('[data-bool]').forEach(input => {
+        input.addEventListener('change', () => {
+          send(input.dataset.bool, input.checked);
+        });
+      });
+
+      // --- Selects ---
+      document.querySelectorAll('select[data-key]').forEach(select => {
+        select.addEventListener('change', () => {
+          send(select.dataset.key, parseInt(select.value));
+        });
+      });
+
+      // --- Background color ---
+      ['r', 'g', 'b'].forEach(c => {
+        const input = document.getElementById('bg-' + c);
+        const display = document.getElementById('bg-' + c + '-val');
+        input.addEventListener('input', () => {
+          display.textContent = input.value;
+          const color = {
+            r: parseInt(document.getElementById('bg-r').value),
+            g: parseInt(document.getElementById('bg-g').value),
+            b: parseInt(document.getElementById('bg-b').value),
+          };
+          send('BACK_COLOR', color);
+        });
+      });
+
+      // --- Buttons ---
+      document.getElementById('btn-splat').addEventListener('click', () => {
+        channel.postMessage({ type: 'splat' });
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        for (const [key, val] of Object.entries(DEFAULTS)) {
+          send(key, val);
+        }
+        applyConfig(DEFAULTS);
+      });
+
+      // --- Send helper ---
+      function send(key, value) {
+        channel.postMessage({ type: 'update', key, value });
+      }
+
+      // --- Receive config state from main tab ---
+      channel.onmessage = (e) => {
+        if (e.data.type === 'config-state') {
+          statusEl.textContent = 'connected';
+          statusEl.className = 'status connected';
+          applyConfig(e.data.config);
+        }
+      };
+
+      // Apply remote config to all controls
+      function applyConfig(cfg) {
+        document.querySelectorAll('[data-range]').forEach(div => {
+          const key = div.dataset.range;
+          if (key in cfg) {
+            const input = div.querySelector('input[type="range"]');
+            const display = div.querySelector('.value');
+            input.value = cfg[key];
+            display.textContent = parseFloat(cfg[key]).toFixed(
+              div.dataset.step.includes('.') ? div.dataset.step.split('.')[1].length : 0
+            );
+          }
+        });
+
+        document.querySelectorAll('[data-bool]').forEach(input => {
+          if (input.dataset.bool in cfg) {
+            input.checked = cfg[input.dataset.bool];
+          }
+        });
+
+        document.querySelectorAll('select[data-key]').forEach(select => {
+          if (select.dataset.key in cfg) {
+            select.value = cfg[select.dataset.key];
+          }
+        });
+
+        if (cfg.BACK_COLOR) {
+          document.getElementById('bg-r').value = cfg.BACK_COLOR.r;
+          document.getElementById('bg-r-val').textContent = cfg.BACK_COLOR.r;
+          document.getElementById('bg-g').value = cfg.BACK_COLOR.g;
+          document.getElementById('bg-g-val').textContent = cfg.BACK_COLOR.g;
+          document.getElementById('bg-b').value = cfg.BACK_COLOR.b;
+          document.getElementById('bg-b-val').textContent = cfg.BACK_COLOR.b;
+        }
+      }
+
+      // Request current config on load
+      channel.postMessage({ type: 'get-config' });
+    </script>
+  </body>
+</html>

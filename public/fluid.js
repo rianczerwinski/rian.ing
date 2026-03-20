@@ -32,28 +32,31 @@ function initFluid (canvas) {
 const config = {
     SIM_RESOLUTION: 128,
     DYE_RESOLUTION: 1024,
-    DENSITY_DISSIPATION: 0.97,
-    VELOCITY_DISSIPATION: 0.98,
+    DENSITY_DISSIPATION: 0.3,
+    VELOCITY_DISSIPATION: 0.1,
     PRESSURE: 0.8,
     PRESSURE_ITERATIONS: 20,
-    CURL: 30,
-    SPLAT_RADIUS: 0.25,
-    SPLAT_FORCE: 6000,
+    CURL: 8,
+    SPLAT_RADIUS: 0.5,
+    SPLAT_FORCE: 3000,
     SHADING: true,
     COLORFUL: true,
-    COLOR_UPDATE_SPEED: 10,
+    COLOR_UPDATE_SPEED: 3,
     PAUSED: false,
     BACK_COLOR: { r: 0, g: 0, b: 0 },
     TRANSPARENT: false,
     BLOOM: true,
     BLOOM_ITERATIONS: 8,
     BLOOM_RESOLUTION: 256,
-    BLOOM_INTENSITY: 0.8,
-    BLOOM_THRESHOLD: 0.6,
+    BLOOM_INTENSITY: 1.2,
+    BLOOM_THRESHOLD: 0.3,
     BLOOM_SOFT_KNEE: 0.7,
     SUNRAYS: true,
     SUNRAYS_RESOLUTION: 196,
     SUNRAYS_WEIGHT: 1.0,
+    AUTO_SPLAT_INTERVAL: 4000,
+    AUTO_SPLAT_MIN: 1,
+    AUTO_SPLAT_MAX: 3,
 };
 
 function pointerPrototype () {
@@ -1379,9 +1382,9 @@ function correctDeltaY (delta) {
 
 function generateColor () {
     let c = HSVtoRGB(Math.random(), 1.0, 1.0);
-    c.r *= 0.15;
-    c.g *= 0.15;
-    c.b *= 0.15;
+    c.r *= 0.3;
+    c.g *= 0.3;
+    c.b *= 0.3;
     return c;
 }
 
@@ -1461,8 +1464,54 @@ function hashCode (s) {
 }
 
 // Auto-splat on interval for ambient motion
-setInterval(() => {
-    splatStack.push(parseInt(Math.random() * 3) + 1);
-}, 4000);
+let autoSplatTimer = null;
+function startAutoSplat () {
+    if (autoSplatTimer) clearInterval(autoSplatTimer);
+    autoSplatTimer = setInterval(() => {
+        const range = config.AUTO_SPLAT_MAX - config.AUTO_SPLAT_MIN + 1;
+        splatStack.push(Math.floor(Math.random() * range) + config.AUTO_SPLAT_MIN);
+    }, config.AUTO_SPLAT_INTERVAL);
+}
+startAutoSplat();
+
+// --- BroadcastChannel: receive config updates from /settings ---
+const channel = new BroadcastChannel('fluid-config');
+
+// Keys that require framebuffer reinit when changed
+const REINIT_KEYS = new Set([
+    'SIM_RESOLUTION', 'DYE_RESOLUTION', 'BLOOM_RESOLUTION', 'SUNRAYS_RESOLUTION', 'BLOOM_ITERATIONS'
+]);
+// Keys that require keyword update when changed
+const KEYWORD_KEYS = new Set(['SHADING', 'BLOOM', 'SUNRAYS']);
+
+channel.onmessage = (e) => {
+    const msg = e.data;
+
+    if (msg.type === 'update') {
+        const key = msg.key;
+        const value = msg.value;
+        if (!(key in config)) return;
+
+        config[key] = value;
+
+        if (KEYWORD_KEYS.has(key)) updateKeywords();
+        if (REINIT_KEYS.has(key)) initFramebuffers();
+        if (key === 'AUTO_SPLAT_INTERVAL') startAutoSplat();
+    }
+
+    if (msg.type === 'splat') {
+        splatStack.push(parseInt(Math.random() * 20) + 5);
+    }
+
+    if (msg.type === 'get-config') {
+        channel.postMessage({ type: 'config-state', config: { ...config } });
+    }
+};
+
+// Broadcast initial config
+channel.postMessage({ type: 'config-state', config: { ...config } });
+
+// Return handle for local use
+return { config, splatStack, updateKeywords, initFramebuffers };
 
 } // end initFluid
