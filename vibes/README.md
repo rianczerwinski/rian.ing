@@ -4,6 +4,12 @@
 
 The canonical module carve is [`system-modules.json`](system-modules.json). Its six capability modules are corpus, observation, perception, field, performance, and publication.
 
+The [`prior-art map`](PRIOR_ART.md) traces the system through photomosaics, spatial color descriptors, structural vision, preference learning, large-corpus indexing, and generative-art precedents, then identifies the composition that remains distinctive.
+
+## Corpus location
+
+Heavy private data lives outside Git in the sibling data root `/Users/rian/AXISVI-data/`. New images enter through `/Users/rian/AXISVI-data/media/vibes/intake/`. The compiler will turn that intake into durable source identity, deterministic observations, learned perceptual coordinates, display derivatives, retrieval indexes, and an explicitly approved publishable subset. Those lifecycle roles describe the intended data architecture; directories for them should be created only when their producing capability exists and can populate them.
+
 ## Present slice
 
 - Import arbitrary image files or a folder locally; source files remain in the browser.
@@ -22,4 +28,4 @@ The canonical module carve is [`system-modules.json`](system-modules.json). Its 
 - [`comparator.js`](comparator.js) — blind A/B trials and rating capture.
 - [`app.js`](app.js) — experience-level orchestration.
 
-The browser slice is intentionally storage-neutral. A five-digit public corpus will use a precomputed index and hosted display derivatives behind the same analysis and matching contracts; its storage and privacy boundary remains an explicit decision.
+The browser slice is intentionally storage-neutral. A five-digit public corpus will use a precomputed index and hosted display derivatives behind the same analysis and matching contracts; only approved derivatives and their compact manifest cross the private-to-public boundary.

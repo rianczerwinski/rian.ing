@@ -1,0 +1,63 @@
+{
+  "generated_object": {
+    "contract_version": 1,
+    "role": "snapshot",
+    "kind": "prior-art-map",
+    "schema": {
+      "name": "vibes-prior-art-map",
+      "version": 1
+    },
+    "artifact_id": "artifact:ba0490a7-16ae-42b0-ac43-6ebf745a6e09",
+    "generated_at": "20260815T002142",
+    "producer": {
+      "name": "prior-art",
+      "version": "1.0.0"
+    },
+    "subject": "Technical and experiential prior art for the Vibes image-archive visualizer",
+    "sources": [
+      {
+        "ref": "/Users/rian/AXISVI/sui/mission/pillars/rian/rian.ing/vibes/README.md",
+        "revision": null,
+        "sha256": "0ddfafe13e579407ca092ed7fa3abb10ca2d6f6249bab356b6ab828a766d40ca"
+      },
+      {
+        "ref": "/Users/rian/AXISVI/sui/mission/pillars/rian/rian.ing/vibes/system-modules.json",
+        "revision": null,
+        "sha256": "e64a25a537ec940267cf1ad7b91c1e204b99e67b9beab9cde59460a4bb4ea970"
+      },
+      {
+        "ref": "https://gfx.cs.princeton.edu/proj/video_mosaics/video_mosaics.pdf",
+        "revision": "NPAR-2002",
+        "sha256": null
+      },
+      {
+        "ref": "https://mpeg.chiariglione.org/standards/mpeg-7/visual.html",
+        "revision": "MPEG-7-Visual",
+        "sha256": null
+      },
+      {
+        "ref": "https://www.cs.utexas.edu/~grauman/papers/ParikhGrauman_ICCV2011_relative.pdf",
+        "revision": "ICCV-2011",
+        "sha256": null
+      },
+      {
+        "ref": "https://arxiv.org/abs/1505.04141",
+        "revision": "arXiv:1505.04141",
+        "sha256": null
+      },
+      {
+        "ref": "https://www.robots.ox.ac.uk/~vgg/publications/2014/Cimpoi14/cimpoi14.pdf",
+        "revision": "CVPR-2014",
+        "sha256": null
+      },
+      {
+        "ref": "https://docs.photoprism.app/developer-guide/media/thumbnails/",
+        "revision": null,
+        "sha256": "8feef1beb7fad528f80750db1b1222495a6a72f40e6e13958eb9341e11f9f36b"
+      }
+    ]
+  },
+  "report": "PRIOR_ART.md",
+  "report_sha256": "ad7ec0e2a0b73ced196e2f81f209d56a8245aaecfd5a72c5597a212c11bd7081",
+  "scope_limit": "Bounded technical and experiential search; excludes patentability, trademark, and freedom-to-operate analysis."
+}
