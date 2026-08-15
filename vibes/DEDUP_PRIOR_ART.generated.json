@@ -1,0 +1,58 @@
+{
+  "generated_object": {
+    "contract_version": 1,
+    "role": "snapshot",
+    "kind": "prior-art-map",
+    "schema": {
+      "name": "vibes-dedup-prior-art-map",
+      "version": 1
+    },
+    "artifact_id": "artifact:0ed157bf-8c26-40d1-95a0-b98f719fa078",
+    "generated_at": "20260815T004850",
+    "producer": {
+      "name": "prior-art",
+      "version": "1.0.0"
+    },
+    "subject": "Image identity, deduplication, rendition families, and provenance architecture for the Vibes corpus",
+    "sources": [
+      {
+        "ref": "/Users/rian/AXISVI/sui/mission/pillars/rian/rian.ing/vibes/README.md",
+        "revision": null,
+        "sha256": "1e67d974ffc9c226fc5b14a927ea4281cb51c0a84fa76864c70697c89053108b"
+      },
+      {
+        "ref": "/Users/rian/AXISVI/sui/mission/pillars/rian/rian.ing/vibes/system-modules.json",
+        "revision": null,
+        "sha256": "e64a25a537ec940267cf1ad7b91c1e204b99e67b9beab9cde59460a4bb4ea970"
+      },
+      {
+        "ref": "https://openaccess.thecvf.com/content/CVPR2022/html/Pizzi_A_Self-Supervised_Descriptor_for_Image_Copy_Detection_CVPR_2022_paper.html",
+        "revision": "CVPR-2022",
+        "sha256": null
+      },
+      {
+        "ref": "https://ai.meta.com/datasets/disc21-dataset/",
+        "revision": "DISC21-2021",
+        "sha256": null
+      },
+      {
+        "ref": "https://www.ic.unicamp.br/~rocha/pub/papers/2012-tifs-phylogeny.pdf",
+        "revision": "TIFS-2012",
+        "sha256": null
+      },
+      {
+        "ref": "https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html",
+        "revision": "C2PA-2.4",
+        "sha256": null
+      },
+      {
+        "ref": "https://arxiv.org/abs/2409.19952",
+        "revision": "arXiv:2409.19952",
+        "sha256": null
+      }
+    ]
+  },
+  "report": "DEDUP_PRIOR_ART.md",
+  "report_sha256": "9b67d70fea0252bd28f1c8b6893e581fa1536862cc6cb6b8da941c844562c42a",
+  "scope_limit": "Bounded technical and experiential search; excludes video deduplication, face identity, patentability, trademark, and freedom-to-operate analysis."
+}

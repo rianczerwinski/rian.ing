@@ -6,9 +6,17 @@ The canonical module carve is [`system-modules.json`](system-modules.json). Its 
 
 The [`prior-art map`](PRIOR_ART.md) traces the system through photomosaics, spatial color descriptors, structural vision, preference learning, large-corpus indexing, and generative-art precedents, then identifies the composition that remains distinctive.
 
+The [`deduplication prior-art map`](DEDUP_PRIOR_ART.md) treats corpus identity as a relation system rather than a similarity threshold: exact copies, alternate renditions, derived versions, burst siblings, semantic neighbors, and multi-parent composites receive different evidence and different consequences.
+
 ## Corpus location
 
 Heavy private data lives outside Git in the sibling data root `/Users/rian/AXISVI-data/`. New images enter through `/Users/rian/AXISVI-data/media/vibes/intake/`. The compiler will turn that intake into durable source identity, deterministic observations, learned perceptual coordinates, display derivatives, retrieval indexes, and an explicitly approved publishable subset. Those lifecycle roles describe the intended data architecture; directories for them should be created only when their producing capability exists and can populate them.
+
+## Experimental posture
+
+Ambiguous representations and policies should be built in parallel behind common contracts, then compared on the same corpus, target state, random seed, and blind human judgments. A corpus pass can retain several versioned chromatic layouts, structural descriptors, perceptual hashes, copy embeddings, and policy scores without prematurely declaring one canonical. Independent ablations should precede selected combinations so the experiment does not become a confounded Cartesian product.
+
+The truth-bearing surfaces remain singular: immutable source identity, source and metadata provenance, extractor configuration, user judgments, trial assignments, and relation decisions. Parallel candidates may disagree about an image pair; they may not silently rewrite what the source was, which evidence was observed, or what the user rated.
 
 ## Present slice
 
