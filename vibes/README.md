@@ -10,9 +10,9 @@ The [`deduplication prior-art map`](DEDUP_PRIOR_ART.md) treats corpus identity a
 
 ## Corpus location
 
-Heavy private data lives outside Git in the sibling data root [`/Users/rian/AXISVI-data/`](/Users/rian/AXISVI-data/README.md). New images enter through the flat working corpus `/Users/rian/AXISVI-data/media/vibes/intake/` and remain there while they are analyzed and reviewed. The compiler will turn that intake into durable source identity, deterministic observations, learned perceptual coordinates, display derivatives, retrieval indexes, and an explicitly approved publishable subset under `AXISVI-data/media/vibes/`. Those lifecycle roles describe the intended data architecture; directories for them should be created only when their producing capability exists and can populate them.
+The sibling binary repository [`/Users/rian/AXISVI-data/`](/Users/rian/AXISVI-data/README.md) contains source media only. New images enter through its flat corpus at `/Users/rian/AXISVI-data/media/vibes/intake/` and remain there while this workframe reads them.
 
-The implementation boundary is deliberate: indexer code, schemas, and review interfaces live in this `rian.ing/vibes` module; computed indexes and review state live in `AXISVI-data` beside the private corpus; only approved display derivatives and a compact publication manifest cross into the served site.
+The entire work surface lives here in `rian.ing/vibes`: indexer code, schemas, computed observations, retrieval indexes, deduplication queues, review decisions, display derivatives, comparator experiments, and publication preparation. Mutable generated work belongs under the Git-ignored `vibes/dev/`; that directory should be created only when a producing capability can populate it. Approved site artifacts enter the normal publication build. No computed or operational state is written back into `AXISVI-data`.
 
 ## Experimental posture
 
