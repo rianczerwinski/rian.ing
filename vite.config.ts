@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         settings: resolve(__dirname, 'settings/index.html'),
+        vibes: resolve(__dirname, 'vibes/index.html'),
       },
     },
   },

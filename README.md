@@ -17,6 +17,10 @@ First-person. Narrative. The gerund frame — "Rían-ing" as verb, activity, bec
 
 Organic forms. Gradient transitions. Narrative continuity. The aesthetic of flow and emergence. Visual language says: this is alive, this is in motion.
 
+## Experiences
+
+- **[/vibes](vibes/README.md)** — a living image mosaic that discovers large-scale chromatic and structural gestures inside unrelated source images.
+
 ## Open questions
 
 - Is this a blog-like chronological stream, or something more spatial/nonlinear?

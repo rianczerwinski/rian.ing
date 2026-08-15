@@ -1,0 +1,138 @@
+{
+  "generated_object": {
+    "contract_version": 1,
+    "role": "canonical",
+    "kind": "semantic-carve",
+    "schema": {
+      "name": "modularize",
+      "version": 2
+    },
+    "artifact_id": "artifact:995fc93c-64ce-4897-a371-0da6fcca2b4d",
+    "generated_at": "20260814T232144",
+    "producer": {
+      "name": "modularize",
+      "version": "2.0.0"
+    },
+    "subject": "vibes image-archive instrument",
+    "sources": [
+      {
+        "ref": "git:https://github.com/rianczerwinski/rian.ing.git",
+        "revision": "67e06c2dcdce4fce8ba0007f05ef6721bd8c0db8",
+        "sha256": null
+      }
+    ]
+  },
+  "carve": {
+    "schema_version": 2,
+    "artifact_id": "carve:7ebaed02-447a-4f46-93e4-312ebbc116dc",
+    "subject": "vibes image-archive instrument described in the 2026-08-14 design conversation",
+    "operation": "initial",
+    "mode": "medium",
+    "requested_shape": "decomposition",
+    "diagnosed_shape": "decomposition",
+    "organizing_principle": "durable capabilities that turn an arbitrary image archive and an independent visual score into a rated, performed, and published mosaic",
+    "caller_constraints": [
+      "The target rainbow visualizer remains independent of the image archive.",
+      "Images retain native colors rather than being tinted to satisfy the target.",
+      "Spatial chromatics begin with a 3×3 nonant representation and remain experimentally revisable.",
+      "Aspect and effective source resolution constrain assignment through tapered eligibility with hard outer limits.",
+      "Perceptual qualities are learned from blind user judgments over deterministic structural observables.",
+      "The public experience ultimately resolves at rian.ing/vibes."
+    ],
+    "inventory": [
+      { "id": "item:00000000-0000-4000-8000-000000000001", "label": "Arbitrary image intake", "role": "constituent", "evidence": [{ "ref": "caller:turn-1", "note": "The system accepts arbitrary images." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000002", "label": "Five-digit source corpus", "role": "constituent", "evidence": [{ "ref": "caller:turn-3", "note": "The expected archive contains tens of thousands of photographs." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000003", "label": "Image identity and display derivatives", "role": "constituent", "evidence": [{ "ref": "conversation synthesis", "note": "A durable corpus must preserve source identity while supplying display-suitable bytes." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000004", "label": "Whole-image chromatic summary", "role": "constituent", "evidence": [{ "ref": "assistant:turn-2", "note": "A far-view summary complements spatial observations." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000005", "label": "3×3 chromatic nonants", "role": "constituent", "evidence": [{ "ref": "caller:turn-3", "note": "Every image begins with a nine-region spatial color distribution." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000006", "label": "Deterministic grayscale and structural primitives", "role": "constituent", "evidence": [{ "ref": "caller:turn-4", "note": "Structural indexing begins from grayscale form, lines, symmetry, texture, shimmer, and fluidity." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000007", "label": "Multiscale spatial feature topology", "role": "constituent", "evidence": [{ "ref": "caller:turn-6", "note": "Perceptual concepts occupy a shared space of deterministic atomic primitives." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000008", "label": "Blind comparison trials", "role": "constituent", "evidence": [{ "ref": "caller:turn-4", "note": "Alternative representations are floated in blind A/B tests." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000009", "label": "User preference evidence", "role": "constituent", "evidence": [{ "ref": "caller:turn-4", "note": "The caller's intuition is the rater for representational reliability." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000010", "label": "Learned perceptual concept functions", "role": "constituent", "evidence": [{ "ref": "caller:turn-6", "note": "Diagonality and analogous qualities are learned readings of atomic feature space." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000011", "label": "Independent shifting rainbow field", "role": "constituent", "evidence": [{ "ref": "caller:turn-1", "note": "A separate abstract rainbow visualizer produces target chromatics." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000012", "label": "Optional structural gesture field", "role": "constituent", "evidence": [{ "ref": "assistant:turn-5", "note": "The score may later request flow, radiality, shimmer, and other learned gestures as well as color." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000013", "label": "Footprint-aligned target sampling", "role": "constituent", "evidence": [{ "ref": "conversation synthesis", "note": "Each candidate is compared with the target conditions under its actual display footprint." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000014", "label": "Variable-width mosaic columns", "role": "constituent", "evidence": [{ "ref": "caller:turn-3", "note": "Set column widths create distinct geometric registers." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000015", "label": "Tapered aspect and resolution eligibility", "role": "constituent", "evidence": [{ "ref": "caller:turn-3", "note": "Candidate admission tapers probabilistically before hard appearance limits." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000016", "label": "Chromatic candidate assignment", "role": "constituent", "evidence": [{ "ref": "caller:turn-1", "note": "The mosaic selects unrelated images that collectively express the target field." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000017", "label": "Temporal persistence and replacement pressure", "role": "constituent", "evidence": [{ "ref": "assistant:turn-3", "note": "Images adhere until sustained target mismatch warrants replacement." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000018", "label": "Native-color visual performance", "role": "constituent", "evidence": [{ "ref": "assistant:turn-3", "note": "The rainbow is discovered in unmodified archive colors rather than imposed by tinting." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000019", "label": "Local private browser assay", "role": "constituent", "evidence": [{ "ref": "implementation boundary:2026-08-14", "note": "The first slice analyzes user-selected files without uploading them." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000020", "label": "Precomputed hosted corpus", "role": "constituent", "evidence": [{ "ref": "conversation synthesis", "note": "A public five-digit experience requires a durable index and hosted display derivatives." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000021", "label": "rian.ing/vibes page", "role": "constituent", "evidence": [{ "ref": "caller:turn-7", "note": "The final experience is served at the requested URL." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000022", "label": "Corpus richness varies", "role": "decoration", "evidence": [{ "ref": "caller:turn-3", "note": "A few hundred images and five digits afford different selection strictness." }] },
+      { "id": "item:00000000-0000-4000-8000-000000000023", "label": "Hosted storage and privacy boundary remains open", "role": "decoration", "evidence": [{ "ref": "implementation boundary:2026-08-14", "note": "Public image availability has not yet been authorized or specified." }] }
+    ],
+    "relations": [
+      { "id": "relation:20000000-0000-4000-8000-000000000001", "kind": "dependency", "source_id": "node:10000000-0000-4000-8000-000000000002", "target_id": "node:10000000-0000-4000-8000-000000000003", "reason": "Observation consumes corpus members and their display geometry.", "evidence": [{ "ref": "conversation synthesis", "note": "Fingerprints are computed from ingested images." }] },
+      { "id": "relation:20000000-0000-4000-8000-000000000002", "kind": "dependency", "source_id": "node:10000000-0000-4000-8000-000000000003", "target_id": "node:10000000-0000-4000-8000-000000000004", "reason": "Perception learns concepts over deterministic observations.", "evidence": [{ "ref": "caller:turn-6", "note": "The comparator learns readings of atomic feature space." }] },
+      { "id": "relation:20000000-0000-4000-8000-000000000003", "kind": "interaction", "source_id": "node:10000000-0000-4000-8000-000000000005", "target_id": "node:10000000-0000-4000-8000-000000000006", "reason": "Performance negotiates between target conditions and available archive observations.", "evidence": [{ "ref": "caller:turn-1", "note": "The target visualizer drives mosaic population." }] },
+      { "id": "relation:20000000-0000-4000-8000-000000000004", "kind": "dependency", "source_id": "node:10000000-0000-4000-8000-000000000006", "target_id": "node:10000000-0000-4000-8000-000000000007", "reason": "Publication delivers the performed mosaic through local and hosted corpus modes.", "evidence": [{ "ref": "caller:turn-7", "note": "The experience must ultimately be live at rian.ing/vibes." }] }
+    ],
+    "lineage": {
+      "parent_artifact_id": null,
+      "reconciliation_scope": "initial",
+      "decision": "No prior canonical carve exists.",
+      "preserved_node_ids": [],
+      "added_node_ids": [
+        "node:10000000-0000-4000-8000-000000000001",
+        "node:10000000-0000-4000-8000-000000000002",
+        "node:10000000-0000-4000-8000-000000000003",
+        "node:10000000-0000-4000-8000-000000000004",
+        "node:10000000-0000-4000-8000-000000000005",
+        "node:10000000-0000-4000-8000-000000000006",
+        "node:10000000-0000-4000-8000-000000000007"
+      ],
+      "retired_node_ids": []
+    },
+    "tree": {
+      "id": "node:10000000-0000-4000-8000-000000000001",
+      "label": "vibes",
+      "kind": "root",
+      "gloss": "The complete instrument that finds latent visual gestures in an image archive and performs them as a living mosaic.",
+      "cohesion_basis": "One end-to-end image-archive performance system.",
+      "member_ids": [],
+      "children": [
+        { "id": "node:10000000-0000-4000-8000-000000000002", "label": "Corpus", "kind": "system capability", "gloss": "Admits, identifies, stores, and serves source images and display derivatives.", "cohesion_basis": "Ownership of image identity and image bytes before interpretation.", "member_ids": ["item:00000000-0000-4000-8000-000000000001", "item:00000000-0000-4000-8000-000000000002", "item:00000000-0000-4000-8000-000000000003"], "children": [], "facets": [] },
+        { "id": "node:10000000-0000-4000-8000-000000000003", "label": "Observation", "kind": "system capability", "gloss": "Computes reproducible chromatic and structural observables without deciding their perceptual meaning.", "cohesion_basis": "Deterministic measurement of image-native visual evidence.", "member_ids": ["item:00000000-0000-4000-8000-000000000004", "item:00000000-0000-4000-8000-000000000005", "item:00000000-0000-4000-8000-000000000006", "item:00000000-0000-4000-8000-000000000007"], "children": [], "facets": [] },
+        { "id": "node:10000000-0000-4000-8000-000000000004", "label": "Perception", "kind": "system capability", "gloss": "Turns blind human comparisons into personalized readings of observable feature space.", "cohesion_basis": "Learning experiential concepts from preference evidence.", "member_ids": ["item:00000000-0000-4000-8000-000000000008", "item:00000000-0000-4000-8000-000000000009", "item:00000000-0000-4000-8000-000000000010"], "children": [], "facets": [] },
+        { "id": "node:10000000-0000-4000-8000-000000000005", "label": "Field", "kind": "system capability", "gloss": "Generates and samples the independent chromatic and structural score the archive is asked to perform.", "cohesion_basis": "Ownership of target conditions independent of candidate images.", "member_ids": ["item:00000000-0000-4000-8000-000000000011", "item:00000000-0000-4000-8000-000000000012", "item:00000000-0000-4000-8000-000000000013"], "children": [], "facets": [] },
+        { "id": "node:10000000-0000-4000-8000-000000000006", "label": "Performance", "kind": "system capability", "gloss": "Constructs the visual geometry, assigns eligible images, and manages their succession through time.", "cohesion_basis": "Live negotiation between the score and archive availability.", "member_ids": ["item:00000000-0000-4000-8000-000000000014", "item:00000000-0000-4000-8000-000000000015", "item:00000000-0000-4000-8000-000000000016", "item:00000000-0000-4000-8000-000000000017", "item:00000000-0000-4000-8000-000000000018"], "children": [], "facets": [] },
+        { "id": "node:10000000-0000-4000-8000-000000000007", "label": "Publication", "kind": "system capability", "gloss": "Delivers private assay and public performance modes at the canonical web address.", "cohesion_basis": "Runtime delivery, persistence boundary, and public addressability.", "member_ids": ["item:00000000-0000-4000-8000-000000000019", "item:00000000-0000-4000-8000-000000000020", "item:00000000-0000-4000-8000-000000000021"], "children": [], "facets": [] }
+      ],
+      "facets": []
+    },
+    "semantic_review": {
+      "status": "reviewed",
+      "checks": {
+        "population_sanity": { "status": "passed", "claim": "The subject is constituted by differentiated capabilities rather than an extensible peer population.", "evidence": ["candidate comparison: capability decomposition versus flat population of algorithms and visual qualities"] },
+        "paradigm_sweep": { "status": "not_run", "claim": "Medium mode compared the live capability and transformation-stage candidates without a full paradigm sweep.", "evidence": [] },
+        "native_n_array": { "status": "not_run", "claim": "The candidate dispute concerned organizing principle rather than nearby child counts.", "evidence": [] },
+        "one_ply_lookahead": { "status": "passed", "claim": "Likely child responsibilities remain inside their parent capabilities without repeated crossings.", "evidence": ["lookahead sketch: corpus adapters; color and structure extractors; trial and preference models; field generators; layout and assignment; local and hosted delivery"] },
+        "kind_homogeneity": { "status": "passed", "claim": "Corpus, Observation, Perception, Field, Performance, and Publication are all durable system capabilities.", "evidence": ["weakest-sibling probe: Publication remains a capability because it owns distinct runtime and persistence boundaries rather than merely project status"] },
+        "incumbent_challenge": { "status": "not_run", "claim": "The operation is initial, so no incumbent exists to challenge.", "evidence": [] }
+      }
+    },
+    "residuals": {
+      "excluded_decorations": [
+        { "item_id": "item:00000000-0000-4000-8000-000000000022", "distributed_as": "a corpus-capacity parameter affecting selection strictness and reuse pressure", "evidence": ["role diagnosis: richness modifies behavior but is not itself a capability"] },
+        { "item_id": "item:00000000-0000-4000-8000-000000000023", "distributed_as": "an open publication constraint", "evidence": ["role diagnosis: undecided policy constrains publication but is not a peer capability"] }
+      ],
+      "unresolved_items": [],
+      "seam_straddlers": [
+        { "item_id": "item:00000000-0000-4000-8000-000000000013", "home_node_id": "node:10000000-0000-4000-8000-000000000005", "alternate_node_ids": ["node:10000000-0000-4000-8000-000000000006"], "reason": "Sampling belongs to the field contract, while performance invokes it for each footprint." },
+        { "item_id": "item:00000000-0000-4000-8000-000000000019", "home_node_id": "node:10000000-0000-4000-8000-000000000007", "alternate_node_ids": ["node:10000000-0000-4000-8000-000000000002"], "reason": "Local assay is a publication mode that temporarily supplies an in-browser corpus adapter." }
+      ],
+      "judgment_calls": [
+        { "decision": "Use durable capability ownership as the root organizing principle.", "alternative": "Use the sequential pipeline stages ingest, analyze, learn, score, match, and render.", "reason": "Capability ownership keeps independent field generation, recursive comparison, and local-versus-hosted delivery from being misrepresented as a one-way batch pipeline.", "node_ids": ["node:10000000-0000-4000-8000-000000000001"] },
+        { "decision": "Keep deterministic observation and learned perception as separate modules.", "alternative": "Place every descriptor and classifier in one analysis module.", "reason": "The distinction between reproducible observables and user-calibrated perceptual readings is the core experimental invariant.", "node_ids": ["node:10000000-0000-4000-8000-000000000003", "node:10000000-0000-4000-8000-000000000004"] }
+      ],
+      "low_confidence": [],
+      "semi_lattice_signals": [
+        { "item_ids": ["item:00000000-0000-4000-8000-000000000012", "item:00000000-0000-4000-8000-000000000010"], "node_ids": ["node:10000000-0000-4000-8000-000000000004", "node:10000000-0000-4000-8000-000000000005"], "reason": "A structural target field consumes learned perceptual concepts while remaining part of the independent score." }
+      ],
+      "population_warnings": []
+    }
+  }
+}

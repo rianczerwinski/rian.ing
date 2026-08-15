@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070708" />
+    <title>vibes · rian.ing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="target-field" aria-hidden="true"></canvas>
+    <main id="mosaic" aria-label="Chromatic image mosaic"></main>
+
+    <header class="masthead">
+      <a class="wordmark" href="/">rian.ing</a>
+      <span class="slash">/</span>
+      <span>vibes</span>
+      <div class="actions">
+        <label class="action" for="file-input">images</label>
+        <input id="file-input" type="file" accept="image/*" multiple />
+        <label class="action" for="folder-input">folder</label>
+        <input id="folder-input" type="file" accept="image/*" webkitdirectory multiple />
+        <button class="action" id="compare-button" type="button" disabled>compare</button>
+        <button class="action quiet" id="clear-button" type="button" disabled>clear</button>
+      </div>
+    </header>
+
+    <section class="onboarding" id="onboarding">
+      <p class="eyebrow">an archive played as a visual instrument</p>
+      <h1>Drop images into the spectrum.</h1>
+      <p class="lede">Their native colors become a slowly changing mosaic. Nothing is uploaded and nothing is recolored.</p>
+      <label class="primary-action" for="file-input">choose images</label>
+      <p class="drop-note">or drop files anywhere</p>
+    </section>
+
+    <aside class="status" id="status" aria-live="polite">
+      <span id="status-copy">waiting for images</span>
+      <span id="image-count"></span>
+    </aside>
+
+    <div class="dropveil" id="dropveil" aria-hidden="true"><span>release to index</span></div>
+
+    <dialog class="comparator" id="comparator">
+      <form method="dialog" class="comparator-shell">
+        <header class="comparator-header">
+          <div>
+            <p class="eyebrow">blind representation comparator</p>
+            <h2>Which group better carries this field?</h2>
+          </div>
+          <button class="close" value="close" aria-label="Close comparator">×</button>
+        </header>
+        <div class="target-swatch" id="target-swatch" aria-label="Target chromatic field"></div>
+        <div class="comparison" id="comparison"></div>
+        <div class="rating-actions" id="rating-actions">
+          <button type="button" data-choice="left">A feels closer</button>
+          <button type="button" data-choice="tie">equivalent</button>
+          <button type="button" data-choice="neither">neither</button>
+          <button type="button" data-choice="right">B feels closer</button>
+        </div>
+        <footer class="comparator-footer">
+          <span id="rating-count">0 judgments retained locally</span>
+          <button type="button" id="export-ratings">export ratings</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
